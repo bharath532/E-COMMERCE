@@ -1,11 +1,22 @@
 import React from 'react'
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min";
 import './header.css'
 
 
 export default function Header() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("username");
+    localStorage.removeItem("cart");
+    navigate("/", { replace: true });
+  };
+
   return (
    <nav className="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
   <div className="container">
@@ -39,7 +50,7 @@ export default function Header() {
 
       <div className="d-flex align-items-center">
         {/* <Link to="/cart" className="btn btn-outline-primary me-2">Cart</Link> */}
-        <Link to="/" className="btn btn-danger">Logout</Link>
+        <button type="button" onClick={handleLogout} className="btn btn-danger">Logout</button>
       </div>
     </div>
   </div>

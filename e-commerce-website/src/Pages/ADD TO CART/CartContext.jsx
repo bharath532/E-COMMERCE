@@ -64,4 +64,5 @@ export const CartProvider = ({ children }) => {
 };
 
 // Custom Hook for easy usage
+// eslint-disable-next-line react-refresh/only-export-components
 export const useCart = () => useContext(CartContext);

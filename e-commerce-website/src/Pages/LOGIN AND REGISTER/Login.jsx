@@ -20,10 +20,17 @@ export default function Login() {
         // ✅ Save JWT token
         localStorage.setItem("token", res.data.token);
 
-        // ✅ Save user info (backend sends "_id", not "id")
-        localStorage.setItem("userId", res.data.user._id);
-        localStorage.setItem("userEmail", res.data.user.email);
-        localStorage.setItem("username", res.data.user.username);
+        // ✅ Save user info (backend sends "id")
+        const userId = res.data.user?.id ?? res.data.user?._id;
+        if (userId) {
+          localStorage.setItem("userId", userId);
+        }
+        if (res.data.user?.email) {
+          localStorage.setItem("userEmail", res.data.user.email);
+        }
+        if (res.data.user?.username) {
+          localStorage.setItem("username", res.data.user.username);
+        }
 
         setMessage("✅ Login successful");
         setEmail('');
@@ -31,7 +38,6 @@ export default function Login() {
 
         // ✅ Redirect after login
         navigate('/main');
-        console.log("Login Response:", res.data);
 
       }
        else {

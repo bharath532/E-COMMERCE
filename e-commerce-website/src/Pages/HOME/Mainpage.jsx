@@ -8,13 +8,13 @@ import './mainpage.css';
 export default function Mainpage() {
   const products = [
     { id: "1", name: "IPHONE 13", price: 2000, image: "/images/product/iphoneimg.jfif", rating: 4.4, reviews: 1500 },
-    { id: "2", name: "SAMSUNG", price: 1050, image: "/images/product/samsungS23.jpg", rating: 4.0, reviews: 200 },
-    { id: "7", name: "HP LAPTOP", price: 300, image: "/images/product/hplaptop.jfif", rating: 4.6, reviews: 190 },
-    { id: "8", name: "DELL LAPTOP", price: 700, image: "/images/product/dellxps13.jpg", rating: 4.6, reviews: 190 },
-    { id: "6", name: "GALAXY IPAD", price: 200, image: "/images/product/galaxytab.jfif", rating: 4.6, reviews: 190 },
-    { id: "5", name: "APPLE IPAD", price: 100, image: "/images/product/appletab.jfif", rating: 4.6, reviews: 190 },
-    { id: "3", name: "BOAT", price: 500, image: "/images/product/boat.jpg", rating: 4.8, reviews: 160 },
-    { id: "4", name: "MOXIS", price: 400, image: "/images/product/moxiev20.jpg", rating: 4.6, reviews: 190 },
+    { id: "2", name: "SAMSUNG", price: 1050, image: "/images/product/samsungS23.jpg", rating: 4.0, reviews: 2000 },
+    { id: "5", name: "HP LAPTOP 15", price: 7000, image: "/images/product/hplaptop.jfif", rating: 4.6, reviews: 4400 },
+    { id: "8", name: "DELL XPS 13", price: 6400, image: "/images/product/dellxps13.jpg", rating: 4.6, reviews: 2300 },
+    { id: "10", name: "GALAXY IPAD", price: 3000, image: "/images/product/galaxytab.jfif", rating: 4.6, reviews: 7300 },
+    { id: "9", name: "APPLE IPAD", price: 3300, image: "/images/product/appletab.jfif", rating: 4.6, reviews: 8300 },
+    { id: "13", name: "BOAT", price: 500, image: "/images/product/boat.jpg", rating: 4.8, reviews: 1600 },
+    { id: "14", name: "MOXIS", price: 400, image: "/images/product/moxiev20.jpg", rating: 4.6, reviews: 1900 },
   ];
   
   return (
@@ -67,7 +67,7 @@ export default function Mainpage() {
           </Link>
           <div className="card-body d-flex flex-column align-items-center">
             <h5 className="card-title mt-2">{product.name}</h5>
-            <p className="text-danger fw-bold">${product.price.toFixed(2)}</p>
+            <p className="text-danger fw-bold">₹{product.price.toFixed(2)}</p>
             <p className="text-warning mb-1">
               {"⭐".repeat(Math.floor(product.rating))} ({product.reviews})
             </p>

@@ -26,8 +26,6 @@ const validateRegister = (body) => {
 // Register (old logic intact + validation & logging)
 // ================================
 router.post("/register", async (req, res) => {
-  console.log("Register request body:", req.body);
-
   const validationError = validateRegister(req.body);
   if (validationError) {
     return res.status(400).json({ success: false, message: validationError });
@@ -59,7 +57,6 @@ router.post("/register", async (req, res) => {
 // Login (old logic intact + validation, logging & safe bcrypt/jwt)
 // ================================
 router.post("/login", async (req, res) => {
-  console.log("Login request body:", req.body);
   const { email, password } = req.body;
 
   // Minimal validation (fast)

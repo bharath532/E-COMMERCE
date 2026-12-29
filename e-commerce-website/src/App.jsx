@@ -7,6 +7,8 @@ import Register from "./Pages/LOGIN AND REGISTER/Register";
 import Mainpage from "./Pages/HOME/Mainpage";
 import Products from "./Pages/PRODUCT PAGES/Products";
 import Cart from "./Pages/ADD TO CART/Cart";
+import Success from "./Pages/PAYMENT/Success";
+import Cancel from "./Pages/PAYMENT/Cancel";
 import PrivateRoute from "./components/PrivateRoute"; // ✅ new import
 import Header from "./components/layouts/Header";
 import Footer from "./components/layouts/Footer";
@@ -45,6 +47,24 @@ function App() {
           element={
             <PrivateRoute>
               <Cart />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/success"
+          element={
+            <PrivateRoute>
+              <Success />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/cancel"
+          element={
+            <PrivateRoute>
+              <Cancel />
             </PrivateRoute>
           }
         />

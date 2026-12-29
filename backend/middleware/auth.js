@@ -9,12 +9,17 @@ const auth = (req, res, next) => {
   }
 
   try {
+    if (!process.env.JWT_SECRET) {
+      return res.status(500).json({ success: false, message: "Server configuration error" });
+    }
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.user = decoded; // { id: user._id }
-    next();
+    return next();
   } catch (err) {
-    res.status(401).json({ success: false, message: "Token is not valid" });
-    res.status(401).json({ success: false, message: "Token is not valid" });
+    if (err.name === "TokenExpiredError") {
+      return res.status(401).json({ success: false, message: "Token has expired" });
+    }
+    return res.status(401).json({ success: false, message: "Token is not valid" });
   }
 };
 

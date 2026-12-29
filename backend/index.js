@@ -8,7 +8,7 @@ import { fileURLToPath } from "url";
 
 import authRoutes from "./routes/auth.js";
 import cartRoutes from "./routes/cart.js";
-import paymentRoutes from "./routes/payment.js";
+import paymentRoutes, { stripeWebhookHandler } from "./routes/payment.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,6 +41,13 @@ app.use(cors({
 
 // Preflight handler
 app.options("*", cors());
+
+// Stripe webhook MUST receive raw body before express.json() for signature verification
+app.post(
+  "/api/payment/webhook",
+  express.raw({ type: "application/json" }),
+  stripeWebhookHandler
+);
 
 app.use(express.json());
 app.use(cookieParser());

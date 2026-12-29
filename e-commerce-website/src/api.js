@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://e-commerce-2dgi.onrender.com/api", // deployed backend
+  baseURL: `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api`,
   withCredentials: true,
 });
 

@@ -1,0 +1,90 @@
+:root {
+  --em-bg: #0b0b0d;
+  --em-card: #14141a;
+  --em-card-hover: #191922;
+  --em-border: #26262e;
+  --em-accent: #ff6b00;
+  --em-accent-hover: #e55e00;
+  --em-lime: #a3e635;
+  --em-text: #ffffff;
+  --em-muted: #a1a1aa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--em-bg);
+  color: var(--em-text);
+  font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.em-card {
+  background-color: var(--em-card);
+  border: 1px solid var(--em-border);
+  border-radius: 12px;
+  color: var(--em-text);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.em-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 107, 0, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.em-btn-accent {
+  background-color: var(--em-accent);
+  border: 1px solid var(--em-accent);
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.em-btn-accent:hover,
+.em-btn-accent:focus {
+  background-color: var(--em-accent-hover);
+  border-color: var(--em-accent-hover);
+  color: #ffffff;
+}
+
+.em-btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--em-border);
+  color: var(--em-text);
+  font-weight: 500;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.em-btn-outline:hover {
+  border-color: var(--em-accent);
+  color: var(--em-accent);
+  background-color: rgba(255, 107, 0, 0.08);
+}
+
+.em-badge-lime {
+  background-color: rgba(163, 230, 53, 0.14);
+  color: var(--em-lime);
+  border: 1px solid rgba(163, 230, 53, 0.35);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.em-text-muted {
+  color: var(--em-muted) !important;
+}
+
+.em-price {
+  color: var(--em-accent);
+  font-weight: 700;
+}

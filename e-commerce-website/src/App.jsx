@@ -1,10 +1,13 @@
+import { useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import { Route, Routes } from "react-router-dom";
+import API from "./api";
 
 import Login from "./Pages/LOGIN AND REGISTER/Login";
 import Register from "./Pages/LOGIN AND REGISTER/Register";
 import Mainpage from "./Pages/HOME/Mainpage";
+import AllProducts from "./Pages/PRODUCT PAGES/AllProducts";
 import Products from "./Pages/PRODUCT PAGES/Products";
 import Cart from "./Pages/ADD TO CART/Cart";
 import Success from "./Pages/PAYMENT/Success";
@@ -14,6 +17,10 @@ import Header from "./components/layouts/Header";
 import Footer from "./components/layouts/Footer";
 
 function App() {
+  useEffect(() => {
+    API.get("/health").catch(() => {});
+  }, []);
+
   return (
     <>
       <Routes>
@@ -33,6 +40,15 @@ function App() {
           }
         />
         
+        <Route
+          path="/products"
+          element={
+            <PrivateRoute>
+              <AllProducts />
+            </PrivateRoute>
+          }
+        />
+
         <Route
           path="/product/:id"
           element={
